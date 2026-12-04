@@ -6,7 +6,7 @@
 
 **Вариант е.** $n = 100$, $a = 10$, $b_{ij} = 1/i$, $f_i = i$:
 
-![](materials/target.jpg)
+<p align="center"><img src="materials/target.jpg" alt="Вариант е"></p>
 
 $$a_{ij} = \begin{cases}
 a, & j = i, \\
