@@ -97,24 +97,6 @@ def cg(A, f, x):
         r = r1
         yield x
 
-def cgnr(A, f, x):
-    yield from cg(A.T @ A, A.T @ f, x)
-
-def bicg(A, f, x):
-    r = f - A @ x
-    p, z, s = r.copy(), r.copy(), r.copy()
-    while True:
-        Az = A @ z
-        alpha = (p @ r) / (s @ Az)
-        x = x + alpha*z
-        r1 = r - alpha*Az
-        p1 = p - alpha*(A.T @ s)
-        beta = (p1 @ r1) / (p @ r)
-        z = r1 + beta*z
-        s = p1 + beta*s
-        r, p = r1, p1
-        yield x
-
 def bicgstab(A, f, x):
     r = f - A @ x
     rt = r.copy()
@@ -168,8 +150,6 @@ METHODS = [
     ("градиентный спуск",  steepest),
     ("мин. невязки",       minres),
     ("CG",                 cg),
-    ("CGNR (CG для AᵀA)",  cgnr),
-    ("BiCG",               bicg),
     ("BiCGStab",           bicgstab),
 ]
 
