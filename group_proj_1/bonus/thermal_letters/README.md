@@ -6,7 +6,7 @@
 ## Запуск
 
 Откройте [lab.ipynb](lab.ipynb) и выполните **Restart Kernel and Run All Cells**.
-Установка зависимостей описана в [корневом README](../../../README.md).
+Нужны `numpy` и `matplotlib`.
 Обе задачи полностью находятся в этой тетради.
 
 ## Параметры
